@@ -5,7 +5,8 @@
       "namespace": "android_app",
       "package_name": "com.deepak.tuneswave",
       "sha256_cert_fingerprints": [
-        "8B:0B:91:AF:2C:95:7B:40:F9:81:1F:3F:54:CE:F0:9C:4F:AB:4D:93:66:E4:BC:FD:A5:06:3A:32:74:73:2A:52"
+        "8B:0B:91:AF:2C:95:7B:40:F9:81:1F:3F:54:CE:F0:9C:4F:AB:4D:93:66:E4:BC:FD:A5:06:3A:32:74:73:2A:52",
+        "B6:E2:81:A2:A2:70:12:0D:6D:C0:EC:DA:DC:EC:78:69:E8:FB:C2:1B:61:00:B4:04:53:51:96:EC:AB:1B:1D:8C"
       ]
     }
   }
