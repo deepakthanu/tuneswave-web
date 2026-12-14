@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.deepak.tuneswave",
+      "sha256_cert_fingerprints": [
+        "8B:0B:91:AF:2C:95:7B:40:F9:81:1F:3F:54:CE:F0:9C:4F:AB:4D:93:66:E4:BC:FD:A5:06:3A:32:74:73:2A:52"
+      ]
+    }
+  }
+]
