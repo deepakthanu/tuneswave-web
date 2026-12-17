@@ -24,6 +24,25 @@ const MOCK_TRACKS = [
 ]
 
 export default function Hero({ release }) {
+  const handleDownloadClick = () => {
+    const payload = JSON.stringify({
+      version: release?.version || 'Latest',
+      referrer: document.referrer || 'Direct',
+    })
+
+    const blob = new Blob([payload], { type: 'application/json' })
+    const sent = navigator.sendBeacon('/api/track-download', blob)
+
+    if (!sent) {
+      fetch('/api/track-download', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        keepalive: true,
+        body: payload,
+      }).catch(() => {})
+    }
+  }
+
   return (
     <section className="relative overflow-hidden border-b border-[#1B2821] bg-[#050806]">
       {/* Subtle Top-Right & Bottom-Left Ambient Emerald Wash */}
@@ -40,8 +59,6 @@ export default function Hero({ release }) {
         <div className="grid items-center gap-12 lg:grid-cols-12">
           {/* Left Column: Copy + CTAs */}
           <div className="lg:col-span-7">
-            
-
             {/* Two-Line Headline */}
             <h1 className="text-4xl font-extrabold leading-[1.08] tracking-tight text-[#F4F7F5] sm:text-5xl lg:text-[58px]">
               Listen to Your
@@ -57,6 +74,7 @@ export default function Hero({ release }) {
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <a
                 href={release.downloadUrl}
+                onClick={handleDownloadClick}
                 className="inline-flex items-center gap-2.5 rounded-full bg-[#22E584] px-7 py-3.5 text-sm font-bold text-[#050806] transition-colors duration-150 hover:bg-[#3BF096] active:scale-[0.98]"
               >
                 <Download className="h-4 w-4 stroke-[2.5]" />
