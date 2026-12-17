@@ -1,3 +1,5 @@
+import { trackDownload } from '../utils/trackDownload'
+
 export default function Footer({ release }) {
   return (
     <footer className="bg-[#050806] py-10">
@@ -19,7 +21,11 @@ export default function Footer({ release }) {
           <a href="#install" className="hover:text-[#22E584]">
             Install
           </a>
-          <a href={release.downloadUrl} className="text-[#22E584] hover:underline">
+          <a
+            href={release.downloadUrl}
+            onClick={() => trackDownload(release?.version)}
+            className="text-[#22E584] hover:underline"
+          >
             Download
           </a>
         </div>

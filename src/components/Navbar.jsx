@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Download, Menu, X, ArrowUpRight } from 'lucide-react'
+import { trackDownload } from '../utils/trackDownload'
 
 const NAV_LINKS = [
   { label: 'Home', href: '#', desc: 'Overview & direct APK download' },
@@ -99,7 +100,10 @@ export default function Navbar({ release }) {
               </div>
               <a
                 href={release.downloadUrl}
-                onClick={closeMenu}
+                onClick={() => {
+                  trackDownload(release?.version)
+                  closeMenu()
+                }}
                 className="flex w-full items-center justify-center gap-2 rounded-full bg-[#22E584] px-4 py-3 text-sm font-bold text-[#050806] transition-colors duration-150 hover:bg-[#3BF096] active:scale-[0.99]"
               >
                 <Download className="h-4 w-4 stroke-[2.25]" />
